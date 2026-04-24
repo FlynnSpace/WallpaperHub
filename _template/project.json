@@ -1,0 +1,17 @@
+{
+  "description": "壁纸描述",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.392156862745098 0.584313725490196 0.929411764705882"
+      }
+    }
+  },
+  "title": "壁纸标题",
+  "type": "web",
+  "version": 1
+}
