@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Glass Hero</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #000; }
+
+    .root {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Background Video */
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translateY(17%);
+      opacity: 0;
+    }
+
+    /* Liquid Glass */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.01);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+        rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+        rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Nav */
+    .nav { position: relative; z-index: 20; padding: 24px; }
+    .nav-inner {
+      border-radius: 9999px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 64rem;
+      margin: 0 auto;
+    }
+    .nav-left { display: flex; align-items: center; gap: 8px; }
+    .nav-logo { color: #fff; font-weight: 600; font-size: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; margin-left: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 14px; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .btn-text {
+      background: none; border: none; color: #fff;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .btn-login {
+      border-radius: 9999px; padding: 8px 24px;
+      color: #fff; font-size: 14px; font-weight: 500;
+      cursor: pointer; background: none;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; z-index: 10; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px 24px; text-align: center;
+      transform: translateY(-20%);
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(48px, 7vw, 72px);
+      color: #fff; margin-bottom: 32px;
+      letter-spacing: -0.025em; white-space: nowrap; font-weight: 400;
+    }
+    .hero-content { max-width: 36rem; width: 100%; }
+    .hero-content > * + * { margin-top: 16px; }
+
+    /* Email Bar */
+    .email-bar {
+      border-radius: 9999px; padding: 8px 8px 8px 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .email-bar input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #fff; font-size: 16px;
+    }
+    .email-bar input::placeholder { color: rgba(255,255,255,0.4); }
+    .email-bar .submit-btn {
+      background: #fff; border: none; border-radius: 9999px;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+
+    .subtitle {
+      color: #fff; font-size: 14px; line-height: 1.6; padding: 0 16px;
+    }
+    .btn-manifesto {
+      border-radius: 9999px; padding: 12px 32px;
+      color: #fff; font-size: 14px; font-weight: 500;
+      cursor: pointer; background: none; transition: background 0.2s;
+    }
+    .btn-manifesto:hover { background: rgba(255,255,255,0.05); }
+
+    /* Social Footer */
+    .social {
+      position: relative; z-index: 10;
+      display: flex; justify-content: center; gap: 16px; padding-bottom: 48px;
+    }
+    .social button {
+      border-radius: 9999px; width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.8); cursor: pointer;
+      background: none; transition: all 0.2s;
+    }
+    .social button:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .social button svg { width: 20px; height: 20px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="root">
+    <video class="bg-video" id="bgVideo"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4"
+      muted autoplay playsinline></video>
+
+    <nav class="nav">
+      <div class="nav-inner liquid-glass">
+        <div class="nav-left">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span class="nav-logo">Asme</span>
+          <div class="nav-links">
+            <a href="#">Features</a>
+            <a href="#">Pricing</a>
+            <a href="#">About</a>
+          </div>
+        </div>
+        <div class="nav-right">
+          <button class="btn-text">Sign Up</button>
+          <button class="btn-login liquid-glass">Login</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Built for the curious</h1>
+      <div class="hero-content">
+        <div class="email-bar liquid-glass">
+          <input type="email" placeholder="Enter your email">
+          <button class="submit-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="subtitle">Stay updated with the latest news and insights. Subscribe to our newsletter today and never miss out on exciting updates.</p>
+        <div style="display:flex;justify-content:center;">
+          <button class="btn-manifesto liquid-glass">Manifesto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="social">
+      <button class="liquid-glass" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </button>
+      <button class="liquid-glass" aria-label="Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+      </button>
+      <button class="liquid-glass" aria-label="Website">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var v = document.getElementById('bgVideo');
+      var raf = null;
+      var fadingOut = false;
+      var FADE_MS = 500;
+      var FADE_OUT_OFFSET = 0.55;
+
+      function cancelFade() {
+        if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+      }
+
+      function fade(from, to, cb) {
+        cancelFade();
+        var start = performance.now();
+        function step(now) {
+          var t = Math.min((now - start) / FADE_MS, 1);
+          v.style.opacity = from + (to - from) * t;
+          if (t < 1) { raf = requestAnimationFrame(step); }
+          else { raf = null; if (cb) cb(); }
+        }
+        raf = requestAnimationFrame(step);
+      }
+
+      v.addEventListener('canplay', function() {
+        fade(parseFloat(v.style.opacity) || 0, 1);
+      }, { once: true });
+
+      v.addEventListener('timeupdate', function() {
+        if (fadingOut) return;
+        if (v.duration - v.currentTime <= FADE_OUT_OFFSET) {
+          fadingOut = true;
+          fade(parseFloat(v.style.opacity) || 1, 0);
+        }
+      });
+
+      v.addEventListener('ended', function() {
+        cancelFade();
+        v.style.opacity = 0;
+        setTimeout(function() {
+          v.currentTime = 0;
+          v.play();
+          fadingOut = false;
+          fade(0, 1);
+        }, 100);
+      });
+    })();
+  </script>
+</body>
+</html>
